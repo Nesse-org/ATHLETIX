@@ -1,0 +1,2 @@
+import type { Config } from "tailwindcss";
+export default { darkMode: "class", content: ["./src/**/*.{js,ts,jsx,tsx,mdx}"], theme: { extend: { colors: { canvas: "rgb(var(--canvas) / <alpha-value>)", surface: "rgb(var(--surface) / <alpha-value>)", line: "rgb(var(--line) / <alpha-value>)", ink: "rgb(var(--ink) / <alpha-value>)", muted: "rgb(var(--muted) / <alpha-value>)", lime: { 300: "#bef264", 400: "#a3e635", 500: "#84cc16", 950: "#1a2e05" } }, boxShadow: { glow: "0 0 40px rgba(163,230,53,.12)" } } }, plugins: [] } satisfies Config;
