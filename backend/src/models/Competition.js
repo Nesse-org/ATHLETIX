@@ -52,6 +52,7 @@ competitionSchema.virtual('isRegistrationOpen').get(function isOpen() {
 });
 
 competitionSchema.index({ sport: 1, date: 1 });
+competitionSchema.index({ status: 1, date: 1 }); // upcoming / completed ro'yxatlari
 competitionSchema.index({ title: 'text', description: 'text' });
 
 export const Competition =

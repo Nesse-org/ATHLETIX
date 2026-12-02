@@ -13,6 +13,8 @@ const schema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   PORT: z.coerce.number().int().positive().default(5000),
   CLIENT_URL: z.string().min(1).default('http://localhost:3000'),
+  // Production'da backend oldidagi proksilar soni (Render=1; Vercel rewrites + Render=2). To'g'ri IP uchun rate-limit kerak.
+  TRUST_PROXY_HOPS: z.coerce.number().int().min(0).max(5).default(1),
 
   MONGODB_URI: z
     .string({ error: 'MONGODB_URI .env faylida ko‘rsatilmagan' })

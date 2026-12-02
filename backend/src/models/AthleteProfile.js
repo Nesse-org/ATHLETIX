@@ -44,6 +44,8 @@ athleteProfileSchema.virtual('age').get(function age() {
 
 athleteProfileSchema.index({ sport: 1, country: 1, city: 1 });
 athleteProfileSchema.index({ birthDate: 1 });
+athleteProfileSchema.index({ createdAt: -1, _id: -1 }); // Explore: so'nggi qo'shilganlar
+athleteProfileSchema.index({ sport: 1, createdAt: -1 });
 athleteProfileSchema.index({ bio: 'text', city: 'text', country: 'text' });
 
 export const AthleteProfile =

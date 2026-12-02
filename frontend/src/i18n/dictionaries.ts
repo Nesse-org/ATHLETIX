@@ -1,4 +1,5 @@
 import type { Locale } from "@/types";
+import { extra } from "./extra";
 
 const uz = {
   nav:{home:"Bosh sahifa",explore:"Sportchilar",competitions:"Musobaqalar",dashboard:"Boshqaruv",achievements:"Yutuqlar",settings:"Sozlamalar",login:"Kirish",register:"Boshlash",profile:"Profil",logout:"Chiqish"},
@@ -37,4 +38,7 @@ Object.assign(ru.achievements,{title:"Достижения",subtitle:"Главн
 Object.assign(ru.settings,{title:"Настройки",subtitle:"Управляйте аккаунтом и интерфейсом.",account:"Аккаунт",profile:"Профиль",language:"Язык",theme:"Тема",security:"Безопасность",languageHint:"Выберите язык интерфейса.",themeHint:"Настройка сохраняется на устройстве.",dark:"Тёмная",light:"Светлая",securityHint:"API смены пароля пока недоступен.",delete:"Удалить аккаунт",deleteHint:"Это действие пока недоступно."});
 export const dictionaries = { uz, ru, en };
 export type TranslationKey = string;
-export function lookup(locale: Locale, key: string): string { let value: unknown = dictionaries[locale]; for (const part of key.split(".")) value = (value as Record<string, unknown>)?.[part]; return typeof value === "string" ? value : key; }
+export function lookup(locale: Locale, key: string): string {
+  const find = (root: unknown) => { let value: unknown = root; for (const part of key.split(".")) value = (value as Record<string, unknown>)?.[part]; return typeof value === "string" ? value : undefined; };
+  return find(dictionaries[locale]) ?? find(extra[locale]) ?? key;
+}

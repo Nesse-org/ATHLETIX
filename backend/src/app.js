@@ -14,7 +14,7 @@ export function createApp() {
   const app = express();
 
   app.disable('x-powered-by');
-  if (env.isProd) app.set('trust proxy', 1); // Render/Railway/Nginx orqasida to'g'ri IP uchun
+  if (env.isProd) app.set('trust proxy', env.TRUST_PROXY_HOPS); // Render/Railway/Nginx orqasida to'g'ri IP uchun
 
   app.use(helmet());
   app.use(
